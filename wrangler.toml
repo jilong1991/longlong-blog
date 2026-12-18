@@ -1,0 +1,26 @@
+name = "my-accessible-blog"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# D1 数据库：先 `wrangler d1 create my-blog`，把返回的 database_id 填进来
+[[d1_databases]]
+binding = "DB"
+database_name = "my-blog"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# KV：存放上传的图片，先 `wrangler kv namespace create BLOG_IMG`
+[[kv_namespaces]]
+binding = "BLOG_IMG"
+id = "REPLACE_WITH_YOUR_KV_ID"
+
+# 自定义域名，改成你自己的
+[[routes]]
+pattern = "blog.example.com"
+custom_domain = true
+
+[vars]
+SITE_TITLE = "我的博客"
+SITE_DESC = "记录生活，记录折腾"
+
+[placement]
+mode = "smart"
