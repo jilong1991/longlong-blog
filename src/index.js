@@ -507,7 +507,8 @@ function layout(title, body, opts = {}) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="color-scheme" content="dark">
-<style>${CSS}</style>
+<style>${CSS}
+*:focus,*:focus-visible{outline:none !important}</style>
 </head><body>
 <header class="navbar${opts.hideHeader ? ' hide-hdr' : ''}">
   <a class="brand" href="/">
